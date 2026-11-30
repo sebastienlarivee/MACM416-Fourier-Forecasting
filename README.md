@@ -21,7 +21,7 @@ python make_figures.py
 python report_numbers.py
 ```
 
-The first command writes the four report figures to `output/figures/` using the included checkpoint and tables. The arrows and braces in the two method figures use pdfLaTeX, TikZ and the `standalone` class. Use `python make_figures.py --no-tex` to generate the Matplotlib panels alone. The second command prints the mean final-time error reduction, the timing comparison by initial condition, and the peak norms.
+`make_figures.py` saves four Matplotlib plots in `output/figures/` as PDF and PNG files. The method plots show the forecast matrices and how the Fourier coefficient with `k = 4` evolves for one transport test case. The results plots compare accuracy and CPU time across grids. `report_numbers.py` prints the mean final-time error reduction, the timing comparison by initial condition, and the peak norms.
 
 ## Rerun the benchmarks
 

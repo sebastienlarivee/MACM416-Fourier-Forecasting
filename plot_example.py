@@ -1,4 +1,4 @@
-"""Plot the matrix flowchart and the k=4 coefficient from transport test case zero."""
+"""Plot the forecast matrices and the k=4 Fourier coefficient from transport test case zero."""
 
 from dataclasses import dataclass
 
@@ -113,6 +113,7 @@ def matrix_scales(example):
 
 def compact_figure(height):
     plt.rcParams.update({
+        "text.usetex": False,
         "font.family": "DejaVu Sans", "mathtext.fontset": "cm", "font.size": 8,
         "axes.labelcolor": INK, "text.color": INK, "xtick.color": MUTED, "ytick.color": MUTED,
         "axes.spines.right": False, "axes.spines.top": False, "axes.edgecolor": "#829098",

@@ -3,9 +3,6 @@
 import argparse
 from collections import defaultdict
 from pathlib import Path
-import shutil
-import subprocess
-import tempfile
 
 from plot_example import (COPPER, GRID, INK, TEAL, compact_figure, draw_flowchart_row,
                           draw_mode_continuation, get_example)
@@ -127,29 +124,13 @@ def save_figure(figure, output, name, title):
     plt.close(figure)
 
 
-def typeset_examples(output):
-    """Use the report's TeX arrows, braces and matrix labels at their original width."""
-    with tempfile.TemporaryDirectory() as temporary:
-        for name in ("fourier-flowchart", "fourier-mode-vectors"):
-            source = ROOT / "figure_sources" / f"{name}.tex"
-            command = ["pdflatex", "-interaction=nonstopmode", "-halt-on-error",
-                       f"-output-directory={temporary}", str(source)]
-            result = subprocess.run(command, cwd=output, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-            if result.returncode:
-                raise RuntimeError(result.stdout.decode(errors="replace")[-3500:])
-            shutil.copyfile(Path(temporary) / f"{name}.pdf", output / f"{name}.pdf")
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--run", type=Path, default=DEFAULT_RUN)
     parser.add_argument("--accuracy", type=Path, default=ROOT / "results/fourier-pulses-accuracy")
     parser.add_argument("--timing", type=Path, default=ROOT / "results/fourier-pulses-timings-cpu")
     parser.add_argument("--output", type=Path, default=ROOT / "output/figures")
-    parser.add_argument("--no-tex", action="store_true", help="Draw the plots without the LaTeX overlays")
     args = parser.parse_args()
-    if not args.no_tex and shutil.which("pdflatex") is None:
-        parser.error("Install pdfLaTeX for the annotated figures, or use --no-tex for the plot panels.")
     scores = read_json(args.accuracy / "evaluation.json")
     timings = read_json(args.timing / "experiment.json")
     for key in ("checkpoint", "seed", "split", "first_case", "cases_per_family", "grids"):
@@ -182,8 +163,6 @@ def main():
     save_figure(accuracy, output, "fourier-pulses-accuracy-refinement", "Forecast accuracy on held-out test cases")
     save_figure(cost_figure(FOURIER_PANELS, grids, curves), output,
                 "fourier-pulses-grid-runtime-cpu", "Single-thread CPU forecast times")
-    if not args.no_tex:
-        typeset_examples(output)
     print(f"Figures written to {output}")
 
 
