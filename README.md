@@ -11,8 +11,21 @@ uv venv --python 3.13
 uv pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cpu
 uv pip install -r requirements.txt
 ```
-
-Activate it with `.\.venv\Scripts\Activate.ps1` in PowerShell or `source .venv/bin/activate` in a Unix shell. For the original CUDA 13.0 training setup, use `uv pip install "torch==2.14.1+cu130" --index-url https://download.pytorch.org/whl/cu130` as the PyTorch install command.
+If you don't have `uv` use these commands, for PowerShell:
+```sh
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+```
+or for Unix shell:
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install "torch==2.14.1" --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements.txt
+```
+For the original CUDA 13.0 training setup, use `uv pip install "torch==2.14.1+cu130" --index-url https://download.pytorch.org/whl/cu130` as the PyTorch install command.
 
 ## Reproduce the figures and numbers
 
