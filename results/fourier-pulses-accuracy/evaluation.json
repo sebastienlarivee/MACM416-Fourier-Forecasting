@@ -1,0 +1,59 @@
+{
+  "methods": [
+    "fourier-adamw-32",
+    "course",
+    "fourier-base"
+  ],
+  "base_checkpoint": {
+    "id": "mistralai/Timestral-5M",
+    "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
+    "weights_sha256": "7ace108c4987e7f2a99a75a445240019d1d31c2117139d1bd05ffdfd25aca738",
+    "config_sha256_lf": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f"
+  },
+  "split": "test",
+  "seed": 4162026,
+  "first_case": 0,
+  "cases_per_family": 200,
+  "batch_size": 6,
+  "grids": [
+    {
+      "points": 32,
+      "steps": 256,
+      "history": 32,
+      "dt": 0.00390625
+    },
+    {
+      "points": 64,
+      "steps": 512,
+      "history": 64,
+      "dt": 0.001953125
+    },
+    {
+      "points": 96,
+      "steps": 768,
+      "history": 96,
+      "dt": 0.0013020833333333333
+    },
+    {
+      "points": 128,
+      "steps": 1024,
+      "history": 128,
+      "dt": 0.0009765625
+    }
+  ],
+  "checkpoint": {
+    "config_sha256_lf": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f",
+    "weights_sha256": "d005235059bb07f53d63a216de24d3c5146f132e5b7de0a0c9bdefbec28a71c2"
+  },
+  "selected_update": 10500,
+  "device": "cpu",
+  "course_device": "cpu",
+  "torch_version": "2.14.1+cu130",
+  "numpy_version": "2.5.4",
+  "broadband": false,
+  "pulse_family": true,
+  "data_max_mode": null,
+  "forecast_max_mode": "paired",
+  "previous_checkpoint": null,
+  "metric": "Mean per-case absolute spatial L2 at each positive evaluation time on [0,1]"
+}

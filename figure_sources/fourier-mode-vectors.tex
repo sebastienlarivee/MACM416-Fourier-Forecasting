@@ -1,0 +1,48 @@
+\documentclass[11pt,border=1pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,graphicx,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing}
+\begin{document}
+\begin{minipage}{6.5in}
+\setlength{\abovedisplayskip}{0pt}
+\setlength{\belowdisplayskip}{0pt}
+\centering
+% The input and output blocks are anchored to the same graphic as the time spans.
+\begin{tikzpicture}[
+  x=\linewidth, y=1pt,
+  every node/.style={inner sep=0pt,outer sep=0pt},
+  span/.style={draw=black!65,line width=.5pt,decorate,decoration={brace,amplitude=2.6pt}},
+  guide/.style={draw=black!65,line width=.5pt,-{Stealth[length=3.2pt,width=2.8pt]}}
+]
+  \node[anchor=north west] at (0,0)
+    {\includegraphics[width=\linewidth]{fourier-mode-continuation.pdf}};
+
+  % On this plot t=0 is at 0.18810 of the width; one time unit spans 0.79551.
+  \begin{scope}[shift={(.18810,0)},x=.79551\linewidth]
+    \draw[span] ({-31/256},0) -- coordinate[midway] (observed span) (0,0);
+    \draw[span] ({1/32},0) -- coordinate[midway] (forecast span) (1,0);
+  \end{scope}
+
+  \node[anchor=south] (history) at (.185,13) {$\displaystyle
+    \underbrace{\begin{pmatrix}
+      \operatorname{Re}z_{(k,0)} & \cdots & \operatorname{Re}z_{(k,31)}\\
+      \operatorname{Im}z_{(k,0)} & \cdots & \operatorname{Im}z_{(k,31)}
+    \end{pmatrix}}_{\text{observations at }s_0,\ldots,s_{31}}$};
+  \node[anchor=south] (forecast) at (.64,13) {$\displaystyle
+    \underbrace{\begin{pmatrix}
+      P_{(k,1)} & \cdots & P_{(k,32)}\\
+      Q_{(k,1)} & \cdots & Q_{(k,32)}
+    \end{pmatrix}}_{\text{median forecasts at }\tau_1,\ldots,\tau_{32}}.$};
+  \draw[-{Stealth[length=3.2pt,width=3pt]},line width=.48pt]
+    ([xshift=3pt,yshift=2.7pt]history.base east)
+    -- node[above=1.5pt,font=\footnotesize]{Timestral} ([xshift=-3pt,yshift=2.7pt]forecast.base west);
+
+  \draw[guide] ([yshift=-1pt]history.south)
+    .. controls +(0,-3.8pt) and +(0,3.8pt) .. ([yshift=3.5pt]observed span);
+  \draw[guide] ([yshift=-1pt]forecast.south)
+    .. controls +(0,-3.8pt) and +(0,3.8pt) .. ([yshift=3.5pt]forecast span);
+\end{tikzpicture}
+
+\end{minipage}
+\end{document}

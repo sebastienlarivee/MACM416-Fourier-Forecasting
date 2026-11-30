@@ -1,0 +1,82 @@
+{
+  "representation": "fourier-adamw-32",
+  "base": {
+    "id": "mistralai/Timestral-5M",
+    "revision": "bdd20cfc15a3fea0e4cb5ccef37f8d3ca7aa335f",
+    "weights_sha256": "7ace108c4987e7f2a99a75a445240019d1d31c2117139d1bd05ffdfd25aca738",
+    "config_sha256_lf": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f"
+  },
+  "settings": {
+    "seed": 4162026,
+    "first_training_case": 26000,
+    "batch_size": 4,
+    "max_updates": 128000,
+    "peak_lr": 0.0001,
+    "warmup_updates": 100,
+    "decay_updates": 6000,
+    "final_lr_fraction": 0.02,
+    "weight_decay": 0.01,
+    "gradient_norm_limit": 1.0,
+    "validation_every": 300,
+    "validation_cases": 96,
+    "patience_checks": 6,
+    "min_relative_improvement": 0.01,
+    "broadband": false,
+    "pulse_family": true
+  },
+  "training_points": [
+    32,
+    64,
+    128
+  ],
+  "validation_reference": "update zero on the same pulse cases",
+  "selection_metric": "Mean of 27 validation RMSE ratios to pretrained Fourier Timestral",
+  "selected_errors_metric": "Mean endpoint spatial L2 on the first 24 fine-grid validation cases per family",
+  "optimizer": "AdamW",
+  "precision": "fp32",
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch_version": "2.14.1+cu130",
+  "numpy_version": "2.5.4",
+  "trainable_parameters": 5208960,
+  "data_family": "periodic tent and Gaussian pulses",
+  "forecast_max_mode": "paired",
+  "tent_reference_modes": 8191,
+  "data_max_mode": null,
+  "pulse_width_range": [
+    1.5707963267948966,
+    3.141592653589793
+  ],
+  "amplitude_log_uniform": [
+    0.25,
+    4.0
+  ],
+  "speed_magnitude_range": [
+    0.25,
+    1.0
+  ],
+  "diffusivity_and_dispersion_magnitude_range": [
+    0.05,
+    0.2
+  ],
+  "selected_update": 10500,
+  "selected_score": 0.10933104376014446,
+  "selected_errors": {
+    "advection": 0.06187322799720982,
+    "heat": 0.0016628598474017226,
+    "dispersion": 0.02868462773319656
+  },
+  "status": "complete",
+  "completed_updates": 10800,
+  "checkpoint": {
+    "config_sha256_lf": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f",
+    "weights_sha256": "d005235059bb07f53d63a216de24d3c5146f132e5b7de0a0c9bdefbec28a71c2"
+  },
+  "train_case_next": {
+    "advection": 40400,
+    "heat": 40400,
+    "dispersion": 40400
+  },
+  "elapsed_seconds": 1977.8544003998395,
+  "stopping_reason": "validation_plateau"
+}

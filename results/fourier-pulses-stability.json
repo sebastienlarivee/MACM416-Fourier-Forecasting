@@ -1,0 +1,552 @@
+{
+  "run": "runs/fourier-pulses-paired",
+  "checkpoint": {
+    "config_sha256_lf": "b5f27f61513f8fd1a3aa996f3720d3679cb40bce5bcb08eb3dc320ce726e7c2f",
+    "weights_sha256": "d005235059bb07f53d63a216de24d3c5146f132e5b7de0a0c9bdefbec28a71c2"
+  },
+  "selected_update": 10500,
+  "source_revision": "a4d3b69e8bd51c47c05ec351d0d3ef1fd66ad89d",
+  "split": "test",
+  "seed": 4162026,
+  "case_ids_per_equation": {
+    "first": 0,
+    "last": 199
+  },
+  "cases_per_equation": 200,
+  "shapes_per_equation": {
+    "tent": 100,
+    "gaussian": 100
+  },
+  "paired_across_grids": true,
+  "device": "cpu",
+  "torch_threads": 4,
+  "batch_size": 6,
+  "grids": "TRAIN_GRIDS and HELD_OUT_GRID in grids.py",
+  "metric": "Per forecast, maximum over outputs n=1,...,Nt of the spatial l2_h norm at t=n/Nt divided by the norm of the last observed snapshot at t=0. Complex magnitudes are used.",
+  "evaluation": "physical_cases(family, \"test\", range(200), 4162026, pulse_family=True), grid_batch, load_forecaster(run, device=\"cpu\").forecast, benchmark.spatial_norm",
+  "forecasts": 6000,
+  "finite_forecasts": 6000,
+  "by_equation": {
+    "transport": {
+      "forecasts": 2000,
+      "finite_forecasts": 2000,
+      "median_peak_ratio": 1.003851853059268,
+      "max_peak_ratio": 1.2077660573273377,
+      "max_at": {
+        "nx": 32,
+        "nt": 256,
+        "case": 182,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    "heat": {
+      "forecasts": 2000,
+      "finite_forecasts": 2000,
+      "median_peak_ratio": 0.9998894775106091,
+      "max_peak_ratio": 0.9999836172317782,
+      "max_at": {
+        "nx": 64,
+        "nt": 1024,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.0009765625
+      }
+    },
+    "Schrödinger": {
+      "forecasts": 2000,
+      "finite_forecasts": 2000,
+      "median_peak_ratio": 1.000011275061989,
+      "max_peak_ratio": 1.0136584776843762,
+      "max_at": {
+        "nx": 128,
+        "nt": 256,
+        "case": 136,
+        "shape": "tent",
+        "t": 1.0
+      }
+    }
+  },
+  "by_grid": [
+    {
+      "equation": "transport",
+      "nx": 32,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0042308169684764,
+      "max_peak_ratio": 1.2077660573273377,
+      "max_at": {
+        "nx": 32,
+        "nt": 256,
+        "case": 182,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 32,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9997688742564954,
+      "max_peak_ratio": 0.9999330473881706,
+      "max_at": {
+        "nx": 32,
+        "nt": 256,
+        "case": 171,
+        "shape": "gaussian",
+        "t": 0.00390625
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 32,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000056744234382,
+      "max_peak_ratio": 1.0077170994558016,
+      "max_at": {
+        "nx": 32,
+        "nt": 256,
+        "case": 122,
+        "shape": "tent",
+        "t": 0.96875
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 32,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0042308169684764,
+      "max_peak_ratio": 1.2077660573273377,
+      "max_at": {
+        "nx": 32,
+        "nt": 512,
+        "case": 182,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 32,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9998844121160209,
+      "max_peak_ratio": 0.9999665222818587,
+      "max_at": {
+        "nx": 32,
+        "nt": 512,
+        "case": 171,
+        "shape": "gaussian",
+        "t": 0.001953125
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 32,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000056744234382,
+      "max_peak_ratio": 1.0077170994558016,
+      "max_at": {
+        "nx": 32,
+        "nt": 512,
+        "case": 122,
+        "shape": "tent",
+        "t": 0.96875
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 32,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0042308169684764,
+      "max_peak_ratio": 1.2077660573273377,
+      "max_at": {
+        "nx": 32,
+        "nt": 1024,
+        "case": 182,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 32,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.99994219939444,
+      "max_peak_ratio": 0.9999832607878903,
+      "max_at": {
+        "nx": 32,
+        "nt": 1024,
+        "case": 171,
+        "shape": "gaussian",
+        "t": 0.0009765625
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 32,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000056744234382,
+      "max_peak_ratio": 1.0077170994558016,
+      "max_at": {
+        "nx": 32,
+        "nt": 1024,
+        "case": 122,
+        "shape": "tent",
+        "t": 0.96875
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 64,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0038941647796273,
+      "max_peak_ratio": 1.1957582953563242,
+      "max_at": {
+        "nx": 64,
+        "nt": 256,
+        "case": 186,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 64,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9997722166832075,
+      "max_peak_ratio": 0.9999344830486682,
+      "max_at": {
+        "nx": 64,
+        "nt": 256,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.00390625
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 64,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000168423388507,
+      "max_peak_ratio": 1.0062631221190934,
+      "max_at": {
+        "nx": 64,
+        "nt": 256,
+        "case": 176,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 64,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0038941647796273,
+      "max_peak_ratio": 1.1957582953563242,
+      "max_at": {
+        "nx": 64,
+        "nt": 512,
+        "case": 186,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 64,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9998860893222781,
+      "max_peak_ratio": 0.9999672368170768,
+      "max_at": {
+        "nx": 64,
+        "nt": 512,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.001953125
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 64,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000168423388507,
+      "max_peak_ratio": 1.0062631221190934,
+      "max_at": {
+        "nx": 64,
+        "nt": 512,
+        "case": 176,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 64,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0038941647796273,
+      "max_peak_ratio": 1.1957582953563242,
+      "max_at": {
+        "nx": 64,
+        "nt": 1024,
+        "case": 186,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 64,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9999430399071176,
+      "max_peak_ratio": 0.9999836172317782,
+      "max_at": {
+        "nx": 64,
+        "nt": 1024,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.0009765625
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 64,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000168423388507,
+      "max_peak_ratio": 1.0062631221190934,
+      "max_at": {
+        "nx": 64,
+        "nt": 1024,
+        "case": 176,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 96,
+      "nt": 768,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.003989887456488,
+      "max_peak_ratio": 1.1141992229821347,
+      "max_at": {
+        "nx": 96,
+        "nt": 768,
+        "case": 148,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 96,
+      "nt": 768,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9999232887074392,
+      "max_peak_ratio": 0.9999781947245246,
+      "max_at": {
+        "nx": 96,
+        "nt": 768,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.0013020833333333333
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 96,
+      "nt": 768,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.00003230255648,
+      "max_peak_ratio": 1.0045020497508501,
+      "max_at": {
+        "nx": 96,
+        "nt": 768,
+        "case": 150,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 128,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0029620592192836,
+      "max_peak_ratio": 1.065022254555863,
+      "max_at": {
+        "nx": 128,
+        "nt": 256,
+        "case": 102,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 128,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.999769505534138,
+      "max_peak_ratio": 0.9999335163859495,
+      "max_at": {
+        "nx": 128,
+        "nt": 256,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.00390625
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 128,
+      "nt": 256,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000277571646767,
+      "max_peak_ratio": 1.0136584776843762,
+      "max_at": {
+        "nx": 128,
+        "nt": 256,
+        "case": 136,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 128,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0029620592192836,
+      "max_peak_ratio": 1.065022254555863,
+      "max_at": {
+        "nx": 128,
+        "nt": 512,
+        "case": 102,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 128,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9998847282027655,
+      "max_peak_ratio": 0.999966753254013,
+      "max_at": {
+        "nx": 128,
+        "nt": 512,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.001953125
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 128,
+      "nt": 512,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000277571646767,
+      "max_peak_ratio": 1.0136584776843762,
+      "max_at": {
+        "nx": 128,
+        "nt": 512,
+        "case": 136,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "transport",
+      "nx": 128,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0029620592192836,
+      "max_peak_ratio": 1.065022254555863,
+      "max_at": {
+        "nx": 128,
+        "nt": 1024,
+        "case": 102,
+        "shape": "tent",
+        "t": 1.0
+      }
+    },
+    {
+      "equation": "heat",
+      "nx": 128,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 0.9999423579591198,
+      "max_peak_ratio": 0.9999833753923272,
+      "max_at": {
+        "nx": 128,
+        "nt": 1024,
+        "case": 144,
+        "shape": "tent",
+        "t": 0.0009765625
+      }
+    },
+    {
+      "equation": "Schrödinger",
+      "nx": 128,
+      "nt": 1024,
+      "forecasts": 200,
+      "finite_forecasts": 200,
+      "median_peak_ratio": 1.0000277571646767,
+      "max_peak_ratio": 1.0136584776843762,
+      "max_at": {
+        "nx": 128,
+        "nt": 1024,
+        "case": 136,
+        "shape": "tent",
+        "t": 1.0
+      }
+    }
+  ]
+}
